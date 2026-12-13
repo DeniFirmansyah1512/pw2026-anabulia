@@ -1,0 +1,113 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id String @id
+  name String
+  email String @unique
+  emailVerified Boolean @default(false)
+  image String?
+  role String @default("user")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  sessions Session[]
+  accounts Account[]
+  hewan Hewan[]
+  ulasan Ulasan[]
+}
+
+model Session {
+  id String @id
+  token String @unique
+  expiresAt DateTime
+  ipAddress String?
+  userAgent String?
+  userId String
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Account {
+  id String @id
+  accountId String
+  providerId String
+  userId String
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken String?
+  refreshToken String?
+  idToken String?
+  accessTokenExpiresAt DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope String?
+  password String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Verification {
+  id String @id
+  identifier String
+  value String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Kategori {
+  id Int @id @default(autoincrement())
+  nama String @unique
+  layanan Layanan[]
+}
+
+model Layanan {
+  id Int @id @default(autoincrement())
+  nama String
+  slug String @unique
+  deskripsi String
+  harga Int
+  durasi Int
+  gambar String?
+  kategori Kategori[]
+  booking Booking[]
+  ulasan Ulasan[]
+  createdAt DateTime @default(now())
+}
+
+model Hewan {
+  id Int @id @default(autoincrement())
+  nama String
+  jenis String
+  ras String?
+  userId String
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  booking Booking[]
+}
+
+model Booking {
+  id Int @id @default(autoincrement())
+  jadwal DateTime
+  status String @default("MENUNGGU")
+  catatan String?
+  hewanId Int
+  hewan Hewan @relation(fields: [hewanId], references: [id], onDelete: Cascade)
+  layananId Int
+  layanan Layanan @relation(fields: [layananId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+}
+
+model Ulasan {
+  id Int @id @default(autoincrement())
+  rating Int
+  komentar String
+  userId String
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  layananId Int
+  layanan Layanan @relation(fields: [layananId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+}
