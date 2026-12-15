@@ -1,14 +1,14 @@
-'use client';
+"use client";
 
-import Link from 'next/link';
-import { usePathname, useRouter } from 'next/navigation';
-import { authClient } from '@/lib/auth-client';
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
+import { authClient } from "@/lib/auth-client";
 
 const MENU = [
-  { href: '/', label: 'Beranda' },
-  { href: '/layanan', label: 'Layanan' },
-  { href: '/ras', label: 'Ras anjing' },
-  { href: '/tentang', label: 'Tentang' },
+  { href: "/", label: "Beranda" },
+  { href: "/layanan", label: "Layanan" },
+  { href: "/ras", label: "Ras anjing" },
+  { href: "/tentang", label: "Tentang" },
 ];
 
 export default function Navbar() {
@@ -16,11 +16,11 @@ export default function Navbar() {
   const router = useRouter();
   const { data: session, isPending } = authClient.useSession();
 
-  const aktif = (href) => (href === '/' ? path === '/' : path.startsWith(href));
+  const aktif = (href) => (href === "/" ? path === "/" : path.startsWith(href));
 
   async function keluar() {
     await authClient.signOut();
-    router.push('/');
+    router.push("/");
     router.refresh();
   }
 
@@ -34,16 +34,16 @@ export default function Navbar() {
         <Link
           key={m.href}
           href={m.href}
-          aria-current={aktif(m.href) ? 'page' : undefined}
+          aria-current={aktif(m.href) ? "page" : undefined}
           className={`border-b-4 py-2 ${
-            aktif(m.href) ? 'border-lime font-semibold' : 'border-transparent'
+            aktif(m.href) ? "border-lime font-semibold" : "border-transparent"
           }`}
         >
           {m.label}
         </Link>
       ))}
 
-      {session?.user.role === 'admin' && (
+      {session?.user.role === "admin" && (
         <Link href="/dashboard" className="py-2 underline">
           Dashboard
         </Link>

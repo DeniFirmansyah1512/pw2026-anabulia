@@ -1,5 +1,4 @@
-JavaScript
-import Link from 'next/link';
+import Link from "next/link";
 
 export default function Footer() {
   return (
@@ -27,7 +26,8 @@ export default function Footer() {
       </div>
 
       <p className="mt-8 border-t border-white/20 pt-4 text-sm text-white/70">
-        Tugas Besar Praktikum Web 2026/2027, Kelompok 2: Deni, Rifki, Halim, Fadli
+        Tugas Besar Praktikum Web 2026/2027, Kelompok 2: Deni, Rifki, Halim,
+        Fadli
       </p>
     </footer>
   );
