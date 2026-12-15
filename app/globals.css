@@ -1,1 +1,18 @@
 @import "tailwindcss";
+
+@theme inline {
+  --color-tinta: #17184a;
+  --color-biru: #2e3bd1;
+  --color-lime: #d9f24f;
+  --color-pink: #ffb7c8;
+  --color-langit: #bfe3ff;
+  --color-kertas: #fdfcff;
+  --font-judul: var(--f-judul), sans-serif;
+  --font-sans: var(--f-isi), sans-serif;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-judul);
+}
