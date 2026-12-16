@@ -38,12 +38,15 @@ export default function AuthForm({ mode }) {
           password: data.password,
         });
 
-    setLoading(false);
     if (hasil.error) {
+      setLoading(false);
       setError(PESAN[hasil.error.code] ?? 'Gagal memproses permintaan. Coba lagi.');
       return;
     }
-    router.push('/akun');
+
+    // Admin langsung ke dashboard, user biasa ke beranda
+    const { data: sesi } = await authClient.getSession();
+    router.push(sesi?.user.role === 'admin' ? '/dashboard' : '/');
     router.refresh();
   }
 
