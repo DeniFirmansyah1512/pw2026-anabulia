@@ -42,6 +42,18 @@ export default function Navbar() {
           {m.label}
         </Link>
       ))}
+      {session && (
+        <Link
+          href="/hewan"
+          aria-current={aktif('/hewan') ? 'page' : undefined}
+          className={`border-b-4 py-2 ${
+            aktif('/hewan') ? 'border-lime font-semibold' : 'border-transparent'
+          }`}
+        >
+          Hewan saya
+        </Link>
+      )}
+
 
       {session?.user.role === "admin" && (
         <Link href="/dashboard" className="py-2 underline">
