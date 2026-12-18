@@ -1,6 +1,6 @@
 "use client"; // Wajib karena memakai dialog konfirmasi browser (window.confirm)
 
-import { hapusLayanan } from "@/app/dashboard/Layanan/actions";
+import { hapusLayanan } from "@/app/dashboard/layanan/actions";
 
 // [BAGIAN 1: TOMBOL HAPUS DENGAN PERINGATAN RELASI]
 export default function HapusLayananButton({
