@@ -1,10 +1,17 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { cache } from 'react';
+import Bintang from '@/components/Bintang';
+import HapusUlasanButton from '@/components/HapusUlasanButton';
+import UlasanForm from '@/components/UlasanForm';
 import { formatDurasi, formatRupiah, warnaKategori } from '@/lib/format';
 import { prisma } from '@/lib/prisma';
+import { getSession } from '@/lib/session';
+import { kirimUlasan } from '../actions';
 
 export const dynamic = 'force-dynamic';
+
+const tanggal = new Intl.DateTimeFormat('id-ID', { dateStyle: 'medium' });
 
 // cache: judul halaman dan isi halaman memakai satu kali pengambilan data yang sama.
 const ambilLayanan = cache((slug) =>
@@ -34,6 +41,38 @@ export default async function DetailLayananPage({ params }) {
   const { slug } = await params;
   const layanan = await ambilLayanan(slug);
   if (!layanan) notFound();
+
+  const session = await getSession();
+  const [daftarUlasan, ringkasan, ulasanSaya] = await Promise.all([
+    prisma.ulasan.findMany({
+      where: { layananId: layanan.id },
+      orderBy: { createdAt: 'desc' },
+      take: 20,
+      select: {
+        id: true,
+        rating: true,
+        komentar: true,
+        createdAt: true,
+        userId: true,
+        user: { select: { name: true } },
+      },
+    }),
+    prisma.ulasan.aggregate({
+      where: { layananId: layanan.id },
+      _avg: { rating: true },
+      _count: { _all: true },
+    }),
+    session
+      ? prisma.ulasan.findFirst({
+          where: { layananId: layanan.id, userId: session.user.id },
+          select: { id: true },
+        })
+      : null,
+  ]);
+
+  const jumlahUlasan = ringkasan._count._all;
+  const rataRata = ringkasan._avg.rating ?? 0;
+  const admin = session?.user.role === 'admin';
 
   return (
     <div className="mx-auto flex max-w-3xl flex-col gap-6 px-[5%] py-12">
@@ -74,6 +113,63 @@ export default async function DetailLayananPage({ params }) {
       <section className="flex flex-col gap-2">
         <h2 className="text-2xl font-extrabold">Tentang layanan ini</h2>
         <p className="text-lg leading-relaxed">{layanan.deskripsi}</p>
+      </section>
+
+      <section aria-labelledby="judul-ulasan" className="flex flex-col gap-4">
+        <h2 id="judul-ulasan" className="text-2xl font-extrabold">
+          Ulasan
+        </h2>
+
+        {jumlahUlasan === 0 ? (
+          <p className="rounded-xl bg-langit/40 px-4 py-4">
+            Belum ada ulasan untuk layanan ini.
+          </p>
+        ) : (
+          <p className="flex flex-wrap items-center gap-2">
+            <Bintang nilai={rataRata} />
+            <span className="font-semibold">{rataRata.toFixed(1)} dari 5</span>
+            <span className="text-tinta/70">({jumlahUlasan} ulasan)</span>
+          </p>
+        )}
+
+        {!session ? (
+          <p>
+            <Link href="/login" className="font-semibold underline">
+              Masuk
+            </Link>{' '}
+            untuk memberi ulasan.
+          </p>
+        ) : ulasanSaya ? (
+          <p className="rounded-xl bg-lime/40 px-4 py-3">
+            Terima kasih! Kamu sudah memberi ulasan untuk layanan ini.
+          </p>
+        ) : (
+          <div className="flex flex-col gap-2">
+            <h3 className="text-xl font-extrabold">Tulis ulasanmu</h3>
+            <UlasanForm action={kirimUlasan.bind(null, layanan.id)} />
+          </div>
+        )}
+
+        {daftarUlasan.length > 0 && (
+          <ul className="flex flex-col">
+            {daftarUlasan.map((u) => (
+              <li
+                key={u.id}
+                className="flex flex-wrap items-start justify-between gap-3 border-b border-tinta/20 py-4"
+              >
+                <div className="flex flex-col gap-1">
+                  <p className="flex flex-wrap items-center gap-2">
+                    <span className="font-semibold">{u.user.name}</span>
+                    <Bintang nilai={u.rating} />
+                  </p>
+                  <p className="text-sm text-tinta/70">{tanggal.format(u.createdAt)}</p>
+                  <p className="whitespace-pre-line">{u.komentar}</p>
+                </div>
+                {(admin || u.userId === session?.user.id) && <HapusUlasanButton id={u.id} />}
+              </li>
+            ))}
+          </ul>
+        )}
       </section>
     </div>
   );
