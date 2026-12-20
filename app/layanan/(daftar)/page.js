@@ -1,5 +1,4 @@
-import Link from 'next/link';
-import { formatDurasi, formatRupiah } from '@/lib/format';
+import DaftarLayanan from '@/components/DaftarLayanan';
 import { prisma } from '@/lib/prisma';
 
 export const metadata = {
@@ -10,17 +9,34 @@ export const metadata = {
 // Data layanan selalu diambil baru dari database, bukan disimpan saat build.
 export const dynamic = 'force-dynamic';
 
-const WARNA = {
-  Grooming: 'bg-pink',
-  Penitipan: 'bg-lime',
-  Kesehatan: 'bg-langit',
-};
+// Parameter alamat bisa berupa teks, daftar (?cari=a&cari=b), atau kosong.
+const ambil = (nilai) => (Array.isArray(nilai) ? nilai[0] : nilai) ?? '';
 
-export default async function LayananPage() {
-  const daftar = await prisma.layanan.findMany({
+export default async function LayananPage({ searchParams }) {
+  const sp = await searchParams;
+
+  const data = await prisma.layanan.findMany({
     orderBy: { id: 'asc' },
     include: { kategori: { orderBy: { nama: 'asc' } } },
   });
+
+  // Hanya data yang dibutuhkan tampilan yang dikirim ke komponen browser.
+  const daftar = data.map((l) => ({
+    id: l.id,
+    nama: l.nama,
+    slug: l.slug,
+    harga: l.harga,
+    durasi: l.durasi,
+    kategori: l.kategori.map((k) => k.nama),
+  }));
+  const daftarKategori = [...new Set(daftar.flatMap((l) => l.kategori))].sort((a, b) =>
+    a.localeCompare(b, 'id'),
+  );
+
+  // Kata dan kategori dari alamat dipakai sebagai nilai awal (tautan yang dibagikan tetap bekerja).
+  const awalCari = String(ambil(sp.cari)).slice(0, 50);
+  const kategoriDariAlamat = String(ambil(sp.kategori));
+  const awalKategori = daftarKategori.includes(kategoriDariAlamat) ? kategoriDariAlamat : '';
 
   return (
     <div className="mx-auto flex max-w-4xl flex-col gap-6 px-[5%] py-12">
@@ -31,35 +47,12 @@ export default async function LayananPage() {
           Belum ada layanan yang tersedia. Silakan kembali lagi nanti.
         </p>
       ) : (
-        <>
-          <p className="text-tinta/70">Menampilkan {daftar.length} layanan.</p>
-          <ul>
-            {daftar.map((l) => (
-              <li key={l.id} className="border-b-2 border-tinta/10">
-                <Link
-                  href={`/layanan/${l.slug}`}
-                  className="flex flex-wrap items-center gap-5 py-5 hover:bg-tinta/5"
-                >
-                  <span
-                    aria-hidden="true"
-                    className={`h-16 w-16 shrink-0 rounded-t-full rounded-b-2xl ${
-                      WARNA[l.kategori[0]?.nama] ?? 'bg-tinta/10'
-                    }`}
-                  />
-                  <span className="min-w-[200px] flex-1">
-                    <span className="block font-judul text-2xl font-extrabold">{l.nama}</span>
-                    <span className="block text-tinta/70">
-                      {l.kategori.map((k) => k.nama).join(', ')} · {formatDurasi(l.durasi)}
-                    </span>
-                  </span>
-                  <span className="font-judul text-xl font-extrabold">
-                    {formatRupiah(l.harga)}
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </>
+        <DaftarLayanan
+          daftar={daftar}
+          daftarKategori={daftarKategori}
+          awalCari={awalCari}
+          awalKategori={awalKategori}
+        />
       )}
     </div>
   );
