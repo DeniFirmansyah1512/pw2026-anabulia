@@ -109,6 +109,12 @@ export default async function DetailLayananPage({ params }) {
           <dd className="font-judul text-3xl font-extrabold">{formatDurasi(layanan.durasi)}</dd>
         </div>
       </dl>
+            <Link
+        href={`/booking?layanan=${layanan.slug}`}
+        className="w-fit rounded-full bg-biru px-6 py-3 font-semibold text-white"
+      >
+        Booking layanan ini
+      </Link>
 
       <section className="flex flex-col gap-2">
         <h2 className="text-2xl font-extrabold">Tentang layanan ini</h2>

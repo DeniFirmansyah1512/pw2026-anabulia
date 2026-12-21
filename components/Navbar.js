@@ -42,16 +42,27 @@ export default function Navbar() {
           {m.label}
         </Link>
       ))}
-      {session && (
-        <Link
-          href="/hewan"
-          aria-current={aktif('/hewan') ? 'page' : undefined}
-          className={`border-b-4 py-2 ${
-            aktif('/hewan') ? 'border-lime font-semibold' : 'border-transparent'
-          }`}
-        >
-          Hewan saya
-        </Link>
+            {session && (
+        <>
+          <Link
+            href="/hewan"
+            aria-current={aktif('/hewan') ? 'page' : undefined}
+            className={`border-b-4 py-2 ${
+              aktif('/hewan') ? 'border-lime font-semibold' : 'border-transparent'
+            }`}
+          >
+            Hewan saya
+          </Link>
+          <Link
+            href="/booking"
+            aria-current={aktif('/booking') ? 'page' : undefined}
+            className={`border-b-4 py-2 ${
+              aktif('/booking') ? 'border-lime font-semibold' : 'border-transparent'
+            }`}
+          >
+            Booking
+          </Link>
+        </>
       )}
 
 
