@@ -1,12 +1,13 @@
 import Link from 'next/link';
 import BookingForm from '@/components/BookingForm';
+import RiwayatBooking from '@/components/RiwayatBooking';
 import { prisma } from '@/lib/prisma';
 import { requireUser } from '@/lib/session';
 import { jadwalPalingAwal } from '@/lib/waktu';
 
 export const metadata = {
   title: 'Booking | Anabulia',
-  description: 'Pilih hewan, layanan, dan jadwal untuk membuat booking di Anabulia.',
+  description: 'Buat booking layanan untuk hewanmu dan lihat riwayat serta statusnya.',
 };
 
 // Parameter alamat bisa berupa teks, daftar (?a=1&a=2), atau kosong.
@@ -16,7 +17,7 @@ export default async function BookingPage({ searchParams }) {
   const session = await requireUser();
   const sp = await searchParams;
 
-  const [daftarHewan, daftarLayanan] = await Promise.all([
+  const [daftarHewan, daftarLayanan, riwayat] = await Promise.all([
     prisma.hewan.findMany({
       where: { userId: session.user.id },
       orderBy: { nama: 'asc' },
@@ -25,6 +26,20 @@ export default async function BookingPage({ searchParams }) {
     prisma.layanan.findMany({
       orderBy: { nama: 'asc' },
       select: { id: true, nama: true, slug: true, harga: true },
+    }),
+    // Booking milik user, dicari lewat hewan yang dimilikinya.
+    prisma.booking.findMany({
+      where: { hewan: { userId: session.user.id } },
+      orderBy: { jadwal: 'desc' },
+      take: 50,
+      select: {
+        id: true,
+        jadwal: true,
+        status: true,
+        catatan: true,
+        hewan: { select: { nama: true } },
+        layanan: { select: { nama: true, slug: true } },
+      },
     }),
   ]);
 
@@ -61,6 +76,11 @@ export default async function BookingPage({ searchParams }) {
           />
         </section>
       )}
+
+      <section className="flex flex-col gap-3">
+        <h2 className="text-2xl font-extrabold">Riwayat booking</h2>
+        <RiwayatBooking daftar={riwayat} />
+      </section>
     </div>
   );
 }
