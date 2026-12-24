@@ -75,20 +75,22 @@ export default async function DetailLayananPage({ params }) {
   const admin = session?.user.role === 'admin';
 
   return (
-    <div className="mx-auto flex max-w-3xl flex-col gap-6 px-[5%] py-12">
+<div className="mx-auto flex w-full min-w-0 max-w-3xl flex-col gap-6 px-[5%] py-12">
       <Link href="/layanan" className="underline">
         &larr; Semua layanan
       </Link>
 
-      <div className="flex flex-wrap items-center gap-6">
-        <span
-          aria-hidden="true"
-          className={`h-28 w-28 shrink-0 rounded-t-full rounded-b-3xl ${warnaKategori(
-            layanan.kategori[0]?.nama,
-          )}`}
-        />
-        <div className="flex flex-col gap-3">
-          <h1 className="text-5xl font-extrabold">{layanan.nama}</h1>
+<div className="flex min-w-0 flex-wrap items-center gap-6">
+  <span
+    aria-hidden="true"
+    className={`h-28 w-28 shrink-0 rounded-t-full rounded-b-3xl ${warnaKategori(
+      layanan.kategori[0]?.nama,
+    )}`}
+  />
+  <div className="flex min-w-0 flex-col gap-3">
+    <h1 className="break-words text-3xl font-extrabold sm:text-5xl">
+      {layanan.nama}
+    </h1>
           <ul className="flex flex-wrap gap-2">
             {layanan.kategori.map((k) => (
               <li key={k.id} className="rounded-full border-2 border-tinta px-4 py-1">
@@ -99,16 +101,21 @@ export default async function DetailLayananPage({ params }) {
         </div>
       </div>
 
-      <dl className="grid grid-cols-2 gap-4">
-        <div className="rounded-2xl bg-lime/40 p-5">
-          <dt className="text-sm text-tinta/70">Harga</dt>
-          <dd className="font-judul text-3xl font-extrabold">{formatRupiah(layanan.harga)}</dd>
-        </div>
-        <div className="rounded-2xl bg-langit/40 p-5">
-          <dt className="text-sm text-tinta/70">Durasi</dt>
-          <dd className="font-judul text-3xl font-extrabold">{formatDurasi(layanan.durasi)}</dd>
-        </div>
-      </dl>
+<dl className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+  <div className="min-w-0 rounded-2xl bg-lime/40 p-4 sm:p-5">
+    <dt className="text-sm text-tinta/70">Harga</dt>
+    <dd className="break-words font-judul text-2xl font-extrabold sm:text-3xl">
+      {formatRupiah(layanan.harga)}
+    </dd>
+  </div>
+
+  <div className="min-w-0 rounded-2xl bg-langit/40 p-4 sm:p-5">
+    <dt className="text-sm text-tinta/70">Durasi</dt>
+    <dd className="break-words font-judul text-2xl font-extrabold sm:text-3xl">
+      {formatDurasi(layanan.durasi)}
+    </dd>
+  </div>
+</dl>
             <Link
         href={`/booking?layanan=${layanan.slug}`}
         className="w-fit rounded-full bg-biru px-6 py-3 font-semibold text-white"
