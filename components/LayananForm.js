@@ -44,7 +44,6 @@ export default function LayananForm({
         required
         className={KOLOM}
       />
-
       {/* [BAGIAN 5: INPUT DESKRIPSI] */}
       <label htmlFor="deskripsi" className="font-semibold">
         Deskripsi
@@ -58,7 +57,6 @@ export default function LayananForm({
         required
         className={KOLOM}
       />
-
       {/* [BAGIAN 6: INPUT HARGA]
           Sengaja bertipe teks biasa (BUKAN type="number") supaya validasi server
           seperti "abc", "500", "85000.5", dan "-5000" bisa dites langsung.
@@ -75,19 +73,37 @@ export default function LayananForm({
         className={KOLOM}
       />
 
-      {/* [BAGIAN 7: INPUT DURASI] Sama seperti harga, pakai teks biasa + inputMode="numeric" */}
+      {/* [BAGIAN 7: INPUT DURASI] */}
       <label htmlFor="durasi" className="font-semibold">
         Durasi (menit)
       </label>
       <input
         id="durasi"
         name="durasi"
-        defaultValue={nilai.durasi}
+        defaultValue={nilai.durasi ?? ""}
         inputMode="numeric"
+        placeholder="Contoh: 60"
         required
         className={KOLOM}
       />
-
+      <p className="text-sm text-gray-500">
+        Masukkan durasi layanan dalam menit. Minimal 5 menit.
+      </p>
+      {/* BAGIAN INPUT GAMBAR */}
+      <label htmlFor="gambar" className="font-semibold">
+        Gambar layanan (opsional)
+      </label>
+      <input
+        id="gambar"
+        name="gambar"
+        type="file"
+        accept="image/jpeg,image/png,image/webp"
+        className="w-full max-w-xl rounded-2xl border-2 border-biru bg-white px-5 py-3"
+      />
+      <p className="text-sm text-gray-500">
+        Format JPG, PNG, atau WebP. Maksimal 2 MB. Kosongkan jika tidak ingin
+        mengganti gambar.
+      </p>
       {/* [BAGIAN 8: CHECKBOX KATEGORI (RELASI MANY-TO-MANY)]
           Semua checkbox memakai name="kategori" sehingga di server dibaca via formData.getAll('kategori').
           defaultChecked otomatis mencentang kategori yang ID-nya sudah ada di nilai.kategoriIds. */}
@@ -110,7 +126,6 @@ export default function LayananForm({
           ))}
         </div>
       </fieldset>
-
       {/* [BAGIAN 9: KOTAK PESAN ERROR] Hanya muncul kalau server mengirim balik state.error */}
       {state.error && (
         <p
@@ -120,7 +135,6 @@ export default function LayananForm({
           {state.error}
         </p>
       )}
-
       {/* [BAGIAN 10: TOMBOL SUBMIT & BATAL]
           disabled={pending} mengunci tombol saat loading biar user tidak klik kirim 2 kali */}
       <div className="flex items-center gap-4">
