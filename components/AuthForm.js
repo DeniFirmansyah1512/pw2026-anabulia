@@ -1,9 +1,9 @@
 'use client';
-
 import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { authClient } from '@/lib/auth-client';
+import GoogleLoginButton from '@/components/GoogleLoginButton';
 
 const PESAN = {
   INVALID_EMAIL_OR_PASSWORD: 'Email atau password salah.',
@@ -92,6 +92,8 @@ export default function AuthForm({ mode }) {
       >
         {loading ? 'Memproses...' : daftar ? 'Daftar' : 'Masuk'}
       </button>
+
+      <GoogleLoginButton />
 
       <Link href={daftar ? '/login' : '/register'} className="text-center underline">
         {daftar ? 'Sudah punya akun? Masuk' : 'Belum punya akun? Daftar'}
