@@ -4,8 +4,59 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { requireAdmin } from "@/lib/session";
+import { randomUUID } from "node:crypto";
+import { getSupabaseAdmin } from "@/lib/supabase";
 
 const HALAMAN = "/dashboard/layanan";
+// Upload gambar layanan ke Supabase Storage
+async function uploadGambar(file) {
+  // Tidak ada file baru
+  if (!file || file.size === 0) {
+    return null;
+  }
+
+  // Validasi tipe file
+  const tipeDiizinkan = ["image/jpeg", "image/png", "image/webp"];
+
+  if (!tipeDiizinkan.includes(file.type)) {
+    throw new Error("Format gambar harus JPG, PNG, atau WebP.");
+  }
+
+  // Validasi ukuran maksimal 2 MB
+  if (file.size > 2 * 1024 * 1024) {
+    throw new Error("Ukuran gambar maksimal 2 MB.");
+  }
+
+  // Nama file dibuat acak agar tidak bertabrakan
+  const ekstensi = {
+    "image/jpeg": "jpg",
+    "image/png": "png",
+    "image/webp": "webp",
+  }[file.type];
+
+  const namaFile = `${randomUUID()}.${ekstensi}`;
+
+  const supabase = getSupabaseAdmin();
+
+  const { error } = await supabase.storage
+    .from("gambar-layanan")
+    .upload(namaFile, file, {
+      contentType: file.type,
+      cacheControl: "3600",
+      upsert: false,
+    });
+
+  if (error) {
+    console.error("Upload gambar gagal:", error);
+    throw new Error("Gagal mengunggah gambar.");
+  }
+
+  const { data } = supabase.storage
+    .from("gambar-layanan")
+    .getPublicUrl(namaFile);
+
+  return data.publicUrl;
+}
 
 // [BAGIAN 1: RAPIKAN TEKS] Buang spasi di ujung & ubah spasi ganda jadi 1 spasi
 const rapikan = (nilai) =>
@@ -133,17 +184,33 @@ export async function tambahLayanan(_stateLama, formData) {
   }
 
   try {
-    // CREATE relasi many-to-many pakai "connect" untuk menyambungkan kategori pilihan
+    const file = formData.get("gambar");
+
+    // Upload gambar jika admin memilih file
+    const gambar = await uploadGambar(file);
+
     await prisma.layanan.create({
       data: {
         ...data,
+        gambar,
         slug: await slugUnik(data.nama),
-        kategori: { connect: nilai.kategoriIds.map((id) => ({ id })) },
+        kategori: {
+          connect: nilai.kategoriIds.map((id) => ({ id })),
+        },
       },
     });
   } catch (e) {
     console.error(e);
-    return { nilai, error: "Gagal menyimpan. Coba lagi." };
+
+    return {
+      nilai,
+      error:
+        e.message === "Format gambar harus JPG, PNG, atau WebP." ||
+        e.message === "Ukuran gambar maksimal 2 MB." ||
+        e.message === "Gagal mengunggah gambar."
+          ? e.message
+          : "Gagal menyimpan. Coba lagi.",
+    };
   }
 
   segarkan();
@@ -171,18 +238,36 @@ export async function ubahLayanan(id, _stateLama, formData) {
   if (!ada) return { nilai, error: "Layanan tidak ditemukan." };
 
   try {
-    // UPDATE relasi many-to-many pakai "set": ganti seluruh daftar kategori lama dengan yang baru.
-    // Slug sengaja TIDAK diubah supaya link halaman detail (/layanan/[slug]) tidak putus.
+    const file = formData.get("gambar");
+
+    // Jika tidak memilih gambar baru, gambar lama tetap digunakan
+    const gambar = await uploadGambar(file);
+
     await prisma.layanan.update({
       where: { id },
       data: {
         ...data,
-        kategori: { set: nilai.kategoriIds.map((k) => ({ id: k })) },
+
+        // Hanya mengubah gambar jika ada gambar baru
+        ...(gambar ? { gambar } : {}),
+
+        kategori: {
+          set: nilai.kategoriIds.map((k) => ({ id: k })),
+        },
       },
     });
   } catch (e) {
     console.error(e);
-    return { nilai, error: "Gagal menyimpan. Coba lagi." };
+
+    return {
+      nilai,
+      error:
+        e.message === "Format gambar harus JPG, PNG, atau WebP." ||
+        e.message === "Ukuran gambar maksimal 2 MB." ||
+        e.message === "Gagal mengunggah gambar."
+          ? e.message
+          : "Gagal menyimpan. Coba lagi.",
+    };
   }
 
   segarkan();

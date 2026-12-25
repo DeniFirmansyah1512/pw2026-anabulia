@@ -10,10 +10,10 @@
     "postinstall": "prisma generate",
     "periksa": "node scripts/periksa-halaman.mjs"
   },
-  
   "dependencies": {
     "@prisma/adapter-pg": "^7.10.1",
     "@prisma/client": "^7.10.1",
+    "@supabase/supabase-js": "^2.121.0",
     "better-auth": "^1.7.30",
     "dotenv": "^18.0.10",
     "next": "^16.5.1",

@@ -109,9 +109,10 @@ export default async function DashboardLayananPage({ searchParams }) {
           </p>
 
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[760px] text-left">
+            <table className="w-full min-w-[850px] text-left">
               <thead>
                 <tr className="border-b-2 border-tinta">
+                  <th className="py-2 pr-4">Gambar</th>
                   <th className="py-2 pr-4">Nama</th>
                   <th className="py-2 pr-4">Kategori</th>
                   <th className="py-2 pr-4">Harga</th>
@@ -122,6 +123,19 @@ export default async function DashboardLayananPage({ searchParams }) {
               <tbody>
                 {daftar.map((l) => (
                   <tr key={l.id} className="border-b border-tinta/20">
+                    <td className="py-3 pr-4">
+                      {l.gambar ? (
+                        <img
+                          src={l.gambar}
+                          alt={l.nama}
+                          className="h-16 w-16 rounded-xl object-cover"
+                        />
+                      ) : (
+                        <div className="flex h-16 w-16 items-center justify-center rounded-xl bg-gray-200 text-xs text-gray-500">
+                          No image
+                        </div>
+                      )}
+                    </td>
                     <td className="py-3 pr-4 font-semibold">{l.nama}</td>
                     <td className="py-3 pr-4">
                       {l.kategori.map((k) => k.nama).join(", ")}
