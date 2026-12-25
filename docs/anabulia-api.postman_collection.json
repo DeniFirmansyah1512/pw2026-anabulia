@@ -1,0 +1,727 @@
+{
+  "info": {
+    "_postman_id": "a9e7ffd9-4a26-4395-aa14-6f7a554202c3",
+    "name": "Anabulia Api",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60665150",
+    "_collection_link": "https://go.postman.co/collection/60665150-a9e7ffd9-4a26-4395-aa14-6f7a554202c3?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Daftar Layanan",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/layanan",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "layanan"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Cari mandi",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/layanan?cari=mandi",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "layanan"
+          ],
+          "query": [
+            {
+              "key": "cari",
+              "value": "mandi"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Filter kategori",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/layanan?kategori=Penitipan",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "layanan"
+          ],
+          "query": [
+            {
+              "key": "kategori",
+              "value": "Penitipan"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Detail layanan",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/layanan/1",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "layanan",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Detail tidak ada",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/layanan/9999",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "layanan",
+            "9999"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Detail id salah",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/layanan/abc",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "layanan",
+            "abc"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Tambah tanpa login.",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"nama\": \"Spa Aromaterapi\",\r\n  \"deskripsi\": \"Mandi spa dengan aroma terapi.\",\r\n  \"harga\": 85000,\r\n  \"durasi\": 90,\r\n  \"kategoriIds\": [1]\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/layanan",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "layanan"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Ubah tanpa login.",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"harga\": 90000\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/layanan/1",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "layanan",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Hapus tanpa login.",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/layanan/1",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "layanan",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Masuk admin.",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:3000"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"email\": \"admin@anabulia.com\",\r\n  \"password\": \"Admin12345\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/auth/sign-in/email",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "sign-in",
+            "email"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Tambah layanan admin.",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"nama\": \"Spa Admin Uji\",\r\n  \"deskripsi\": \"Layanan spa khusus pengujian admin.\",\r\n  \"harga\": 85000,\r\n  \"durasi\": 90,\r\n  \"kategoriIds\": [1]\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/layanan",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "layanan"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Tambah nama kembar",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"nama\": \"Spa Admin Uji\",\r\n  \"deskripsi\": \"Layanan spa khusus pengujian admin.\",\r\n  \"harga\": 85000,\r\n  \"durasi\": 90,\r\n  \"kategoriIds\": [1]\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/layanan",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "layanan"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Tambah tanpa nama.",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"deskripsi\": \"Mandi spa dengan aroma terapi.\",\r\n  \"harga\": 85000,\r\n  \"durasi\": 90,\r\n  \"kategoriIds\": [1]\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/layanan",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "layanan"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Tambah harga teks",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"nama\": \"Spa Harga Teks\",\r\n  \"deskripsi\": \"Mandi spa dengan aroma terapi.\",\r\n  \"harga\": \"abc\",\r\n  \"durasi\": 90,\r\n  \"kategoriIds\": [1]\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/layanan",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "layanan"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Tambah harga terlalu rendah",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"nama\": \"Spa Harga Rendah\",\r\n  \"deskripsi\": \"Layanan untuk pengujian harga minimum.\",\r\n  \"harga\": 500,\r\n  \"durasi\": 90,\r\n  \"kategoriIds\": [1]\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/layanan",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "layanan"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Tambah kategori tidak valid",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"nama\": \"Spa Kategori Salah\",\r\n  \"deskripsi\": \"Layanan untuk pengujian kategori.\",\r\n  \"harga\": 85000,\r\n  \"durasi\": 90,\r\n  \"kategoriIds\": [9999]\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/layanan",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "layanan"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Ubah harga layanan",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"nama\": \"Spa Kategori Salah\",\r\n  \"deskripsi\": \"Layanan untuk pengujian kategori.\",\r\n  \"harga\": 85000,\r\n  \"durasi\": 90,\r\n  \"kategoriIds\": [9999]\r\n}\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/layanan/12",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "layanan",
+            "12"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Ubah kategori layanan",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"kategoriIds\": [1]\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/layanan/1",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "layanan",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Ubah layanan body kosong",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/layanan/1",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "layanan",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Ubah nama menjadi duplikat",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"nama\": \"Spa Aromaterapi\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/layanan/1",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "layanan",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Ubah layanan tidak ditemukan",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"harga\": 90000\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/layanan/9999",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "layanan",
+            "9999"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Hapus layanan admin",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/layanan/1",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "layanan",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Hapus layanan sudah dihapus",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/layanan/1",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "layanan",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Tambah layanan sebagai user",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"nama\": \"Spa User Uji\",\r\n  \"deskripsi\": \"Pengujian akses user biasa.\",\r\n  \"harga\": 85000,\r\n  \"durasi\": 90,\r\n  \"kategoriIds\": [1]\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/layanan",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "layanan"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Login user biasa",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Origin",
+            "value": "http://localhost:3000"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"email\": \"user@anabulia.com\",\r\n  \"password\": \"User12345\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/auth/sign-in/email",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "sign-in",
+            "email"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Ubah layanan sebagai user",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"harga\": 95000\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/layanan/16",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "layanan",
+            "16"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Hapus layanan sebagai user",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/layanan/16",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "layanan",
+            "16"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Lihat layanan sebagai user",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/layanan",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "layanan"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": ""
+    }
+  ]
+}
