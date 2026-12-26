@@ -139,7 +139,7 @@ export default async function DetailLayananPage({ params }) {
         <div className="min-w-0 rounded-2xl bg-langit/40 p-5">
           <dt className="text-sm text-tinta/70">Durasi</dt>
           <dd className="break-words font-judul text-2xl font-extrabold sm:text-3xl">
-            {formatDurasi(layanan.durasi)}
+            {formatDurasitampilkanDurasi(layanan.durasi, layanan.durasiTeks)}
           </dd>
         </div>
       </dl>
@@ -154,9 +154,7 @@ export default async function DetailLayananPage({ params }) {
 
       {/* DESKRIPSI LAYANAN */}
       <section className="flex min-w-0 flex-col gap-2">
-        <h2 className="text-2xl font-extrabold">
-          Tentang layanan ini
-        </h2>
+        <h2 className="text-2xl font-extrabold">Tentang layanan ini</h2>
 
         <p className="break-words text-lg leading-relaxed">
           {layanan.deskripsi}
@@ -180,13 +178,9 @@ export default async function DetailLayananPage({ params }) {
           <p className="flex flex-wrap items-center gap-2">
             <Bintang nilai={rataRata} />
 
-            <span className="font-semibold">
-              {rataRata.toFixed(1)} dari 5
-            </span>
+            <span className="font-semibold">{rataRata.toFixed(1)} dari 5</span>
 
-            <span className="text-tinta/70">
-              ({jumlahUlasan} ulasan)
-            </span>
+            <span className="text-tinta/70">({jumlahUlasan} ulasan)</span>
           </p>
         )}
 
@@ -203,9 +197,7 @@ export default async function DetailLayananPage({ params }) {
           </p>
         ) : (
           <div className="flex flex-col gap-2">
-            <h3 className="text-xl font-extrabold">
-              Tulis ulasanmu
-            </h3>
+            <h3 className="text-xl font-extrabold">Tulis ulasanmu</h3>
 
             <UlasanForm action={kirimUlasan.bind(null, layanan.id)} />
           </div>
@@ -221,9 +213,7 @@ export default async function DetailLayananPage({ params }) {
               >
                 <div className="flex min-w-0 flex-1 flex-col gap-1">
                   <p className="flex flex-wrap items-center gap-2">
-                    <span className="font-semibold">
-                      {u.user.name}
-                    </span>
+                    <span className="font-semibold">{u.user.name}</span>
 
                     <Bintang nilai={u.rating} />
                   </p>
