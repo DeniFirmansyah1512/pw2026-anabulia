@@ -139,7 +139,7 @@ export default async function DetailLayananPage({ params }) {
         <div className="min-w-0 rounded-2xl bg-langit/40 p-5">
           <dt className="text-sm text-tinta/70">Durasi</dt>
           <dd className="break-words font-judul text-2xl font-extrabold sm:text-3xl">
-            {formatDurasitampilkanDurasi(layanan.durasi, layanan.durasiTeks)}
+            {formatDurasi(layanan.durasi, layanan.durasiTeks)}
           </dd>
         </div>
       </dl>
