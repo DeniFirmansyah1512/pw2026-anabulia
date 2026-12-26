@@ -249,12 +249,58 @@ oleh anggota kelompok sebelum diterapkan ke repository.
 | Claude | Pemeriksaan metadata dan perapihan dokumentasi pengujian API | #23–#24 |
 | ChatGPT | Debugging tampilan responsive design dan penyusunan panduan pengujian | #25 |
 | ChatGPT | Penyusunan dan penyempurnaan dokumentasi README | #26 |
+| ChatGPT | Panduan konfigurasi Playwright, penyusunan skenario automated test, dan dokumentasi pengujian | #27 |
+
 
 
 ## Fitur Eksplorasi (Bonus)
 
-Fitur eksplorasi akan didokumentasikan setelah
-implementasi dan pengujian pada Issue #27 selesai.
+### Automated Test — Halim
+
+Anabulia menggunakan Playwright untuk melakukan pengujian
+otomatis terhadap halaman layanan publik dan REST API.
+
+Pengujian meliputi:
+
+1. Menampilkan katalog layanan.
+2. Menampilkan detail, harga, dan durasi layanan.
+3. Live search berdasarkan kata kunci.
+4. Pencarian layanan yang tidak ditemukan.
+5. REST API GET layanan dengan HTTP 200 dan JSON.
+6. Halaman detail layanan tidak ditemukan dengan HTTP 404.
+
+Lokasi kode:
+
+- `playwright.config.js`
+- `tests/layanan.spec.js`
+
+Instalasi browser pengujian:
+
+```bash
+npx playwright install chromium
+```
+
+Menjalankan automated test:
+
+```bash
+npm run test:e2e
+```
+
+Menjalankan pengujian menggunakan UI Mode:
+
+```bash
+npm run test:e2e:ui
+```
+
+Menampilkan laporan pengujian:
+
+```bash
+npx playwright show-report
+```
+
+Pengujian dapat dilakukan pada localhost maupun URL
+production Vercel melalui environment variable
+PLAYWRIGHT_BASE_URL.
 
 ## Penutup
 
