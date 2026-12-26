@@ -1,5 +1,5 @@
 "use client";
-
+import { tampilkanDurasi } from "@/lib/durasi";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { formatDurasi, formatRupiah, warnaKategori } from "@/lib/format";
@@ -113,7 +113,8 @@ export default function DaftarLayanan({
                     {l.nama}
                   </span>
                   <span className="block text-tinta/70">
-                    {l.kategori.join(", ")} · {formatDurasi(l.durasi)}
+                    {l.kategori.join(", ")} ·{" "}
+                    {tampilkanDurasi(l.durasi, l.durasiTeks)}
                   </span>
                 </span>
                 <span className="font-judul text-xl font-extrabold">

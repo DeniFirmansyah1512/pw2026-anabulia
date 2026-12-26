@@ -1,41 +1,77 @@
-"use client"; // Wajib karena komponen ini memakai hook interaktif React (useActionState)
+"use client"; // Wajib karena komponen ini memakai hook interaktif React
 
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 import Link from "next/link";
 
-// [BAGIAN 1: GAYA INPUT] Disimpan jadi 1 variabel biar tidak nulis ulang class Tailwind yang sama
+// [BAGIAN 1: GAYA INPUT]
 const KOLOM =
   "w-full max-w-xl rounded-2xl border-2 border-biru bg-white px-5 py-3";
 
-// [BAGIAN 2: KOMPONEN REUSABLE] Dipakai barengan oleh halaman Tambah dan halaman Ubah
+// [VALIDASI GAMBAR]
+// Hanya menerima JPG, JPEG, PNG, dan WebP maksimal 2 MB.
+function validasiGambar(file) {
+  // Gambar bersifat opsional
+  if (!file) return "";
+
+  const tipeDiizinkan = ["image/jpeg", "image/png", "image/webp"];
+
+  // Validasi format gambar
+  if (!tipeDiizinkan.includes(file.type)) {
+    return "Format gambar tidak sesuai. Gunakan JPG, JPEG, PNG, atau WebP.";
+  }
+
+  // Validasi ukuran gambar maksimal 2 MB
+  if (file.size > 2 * 1024 * 1024) {
+    return "Ukuran gambar melebihi 2 MB. Silakan pilih gambar yang lebih kecil.";
+  }
+
+  return "";
+}
+
+// [BAGIAN 2: KOMPONEN REUSABLE]
+// Dipakai oleh halaman Tambah dan halaman Ubah
 export default function LayananForm({
-  action, // Server action (tambahLayanan atau ubahLayanan.bind)
-  daftarKategori, // Semua kategori dari database untuk dijadikan pilihan checkbox
-  nilaiAwal, // Isian awal: kosong saat tambah, terisi data lama saat ubah
-  tombol = "Simpan", // Teks pada tombol kirim
-  tampilkanBatal = false, // Jika true, link "Batal" dimunculkan
+  action,
+  daftarKategori,
+  nilaiAwal,
+  tombol = "Simpan",
+  tampilkanBatal = false,
 }) {
   // [BAGIAN 3: KONEKSI KE SERVER ACTION]
-  // state   = balikan dari server ({ nilai, error })
-  // formAction = fungsi yang dipanggil saat form disubmit
-  // pending = bernilai true selama proses simpan ke server masih jalan
   const [state, formAction, pending] = useActionState(action, {
     nilai: nilaiAwal,
   });
+
   const nilai = state.nilai ?? nilaiAwal;
 
+  // State untuk pesan error khusus gambar
+  const [errorGambar, setErrorGambar] = useState("");
+
+  // Mencegah form dikirim jika gambar tidak valid
+  function periksaSebelumSimpan(event) {
+    const file = event.currentTarget.elements.namedItem("gambar")?.files?.[0];
+
+    const pesan = validasiGambar(file) || errorGambar;
+
+    if (pesan) {
+      event.preventDefault();
+      setErrorGambar(pesan);
+    }
+  }
+
   return (
-    // key={JSON.stringify(nilai)}: setelah submit gagal/error, React me-render ulang form
-    // memakai isian terakhir dari server supaya ketikan user TIDAK hilang / reset jadi kosong
+    // Mempertahankan isian form ketika terjadi error
     <form
       key={JSON.stringify(nilai)}
       action={formAction}
+      onSubmit={periksaSebelumSimpan}
       className="flex flex-col gap-3"
     >
       {/* [BAGIAN 4: INPUT NAMA LAYANAN] */}
       <label htmlFor="nama" className="font-semibold">
         Nama layanan
       </label>
+
       <input
         id="nama"
         name="nama"
@@ -44,10 +80,12 @@ export default function LayananForm({
         required
         className={KOLOM}
       />
+
       {/* [BAGIAN 5: INPUT DESKRIPSI] */}
       <label htmlFor="deskripsi" className="font-semibold">
         Deskripsi
       </label>
+
       <textarea
         id="deskripsi"
         name="deskripsi"
@@ -57,13 +95,13 @@ export default function LayananForm({
         required
         className={KOLOM}
       />
+
       {/* [BAGIAN 6: INPUT HARGA]
-          Sengaja bertipe teks biasa (BUKAN type="number") supaya validasi server
-          seperti "abc", "500", "85000.5", dan "-5000" bisa dites langsung.
-          inputMode="numeric" tetap memunculkan keyboard angka saat dibuka di HP. */}
+          Menggunakan teks biasa agar validasi server tetap bisa diuji. */}
       <label htmlFor="harga" className="font-semibold">
         Harga (Rp)
       </label>
+
       <input
         id="harga"
         name="harga"
@@ -73,42 +111,108 @@ export default function LayananForm({
         className={KOLOM}
       />
 
-      {/* [BAGIAN 7: INPUT DURASI] */}
+      {/* [BAGIAN 7: INPUT DURASI FLEKSIBEL] */}
       <label htmlFor="durasi" className="font-semibold">
-        Durasi (menit)
+        Durasi layanan
       </label>
+
       <input
         id="durasi"
         name="durasi"
+        type="text"
         defaultValue={nilai.durasi ?? ""}
-        inputMode="numeric"
-        placeholder="Contoh: 60"
+        placeholder="Contoh: 20 menit, 2 jam, 30 hari"
+        maxLength={80}
         required
         className={KOLOM}
       />
+
       <p className="text-sm text-gray-500">
-        Masukkan durasi layanan dalam menit. Minimal 5 menit.
+        Masukkan angka beserta satuannya. Contoh: 20 menit, 2 jam, 7 hari, atau
+        2 jam 30 menit.
       </p>
-      {/* BAGIAN INPUT GAMBAR */}
+
+      {/* [BAGIAN 7A: UPLOAD GAMBAR LAYANAN] */}
       <label htmlFor="gambar" className="font-semibold">
         Gambar layanan (opsional)
       </label>
+
       <input
         id="gambar"
         name="gambar"
         type="file"
-        accept="image/jpeg,image/png,image/webp"
-        className="w-full max-w-xl rounded-2xl border-2 border-biru bg-white px-5 py-3"
+        accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+        aria-invalid={Boolean(errorGambar)}
+        aria-describedby="petunjuk-gambar"
+        onChange={(event) => {
+          const file = event.currentTarget.files?.[0];
+          const pesan = validasiGambar(file);
+
+          setErrorGambar(pesan);
+
+          // Kosongkan file jika format atau ukuran tidak sesuai
+          if (pesan) {
+            event.currentTarget.value = "";
+          }
+        }}
+        onDragOver={(event) => {
+          event.preventDefault();
+        }}
+        onDrop={(event) => {
+          event.preventDefault();
+          event.stopPropagation();
+
+          const file = event.dataTransfer.files?.[0];
+
+          if (!file) return;
+
+          const pesan = validasiGambar(file);
+
+          setErrorGambar(pesan);
+
+          // Tolak file hasil drag jika tidak valid
+          if (pesan) {
+            event.currentTarget.value = "";
+            return;
+          }
+
+          // Masukkan gambar yang valid ke input file
+          const transfer = new DataTransfer();
+          transfer.items.add(file);
+          event.currentTarget.files = transfer.files;
+        }}
+        className={KOLOM}
       />
-      <p className="text-sm text-gray-500">
-        Format JPG, PNG, atau WebP. Maksimal 2 MB. Kosongkan jika tidak ingin
-        mengganti gambar.
+
+      <p id="petunjuk-gambar" className="text-sm text-gray-500">
+        Format JPG, JPEG, PNG, atau WebP. Maksimal 2 MB. Kosongkan jika tidak
+        ingin mengganti gambar.
       </p>
+
+      {/* PESAN ERROR KHUSUS VALIDASI GAMBAR */}
+      {errorGambar && (
+        <div className="max-w-xl rounded-xl bg-red-100 px-4 py-2 text-red-800">
+          <p role="alert">{errorGambar}</p>
+
+          <button
+            type="button"
+            className="mt-2 underline"
+            onClick={(event) => {
+              event.currentTarget.form.elements.namedItem("gambar").value = "";
+              setErrorGambar("");
+            }}
+          >
+            Batalkan pilihan gambar
+          </button>
+        </div>
+      )}
+
       {/* [BAGIAN 8: CHECKBOX KATEGORI (RELASI MANY-TO-MANY)]
-          Semua checkbox memakai name="kategori" sehingga di server dibaca via formData.getAll('kategori').
-          defaultChecked otomatis mencentang kategori yang ID-nya sudah ada di nilai.kategoriIds. */}
+          Semua checkbox memakai name="kategori".
+          Dibaca di server menggunakan formData.getAll("kategori"). */}
       <fieldset className="flex flex-col gap-2">
         <legend className="font-semibold">Kategori (pilih minimal satu)</legend>
+
         <div className="flex flex-wrap gap-3">
           {daftarKategori.map((k) => (
             <label
@@ -121,12 +225,14 @@ export default function LayananForm({
                 value={k.id}
                 defaultChecked={nilai.kategoriIds.includes(k.id)}
               />
+
               {k.nama}
             </label>
           ))}
         </div>
       </fieldset>
-      {/* [BAGIAN 9: KOTAK PESAN ERROR] Hanya muncul kalau server mengirim balik state.error */}
+
+      {/* [BAGIAN 9: KOTAK PESAN ERROR SERVER] */}
       {state.error && (
         <p
           role="alert"
@@ -135,15 +241,17 @@ export default function LayananForm({
           {state.error}
         </p>
       )}
-      {/* [BAGIAN 10: TOMBOL SUBMIT & BATAL]
-          disabled={pending} mengunci tombol saat loading biar user tidak klik kirim 2 kali */}
+
+      {/* [BAGIAN 10: TOMBOL SUBMIT & BATAL] */}
       <div className="flex items-center gap-4">
         <button
-          disabled={pending}
+          type="submit"
+          disabled={pending || Boolean(errorGambar)}
           className="rounded-full bg-biru px-6 py-3 font-semibold text-white disabled:opacity-50"
         >
           {pending ? "Menyimpan..." : tombol}
         </button>
+
         {tampilkanBatal && (
           <Link href="/dashboard/layanan" className="underline">
             Batal

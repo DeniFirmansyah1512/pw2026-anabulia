@@ -1,5 +1,5 @@
 "use server"; // Wajib di baris paling atas: semua fungsi export di sini jalan di server (bukan browser)
-
+import { bacaDurasi } from "@/lib/durasi";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
@@ -9,22 +9,29 @@ import { getSupabaseAdmin } from "@/lib/supabase";
 
 const HALAMAN = "/dashboard/layanan";
 // Upload gambar layanan ke Supabase Storage
+
 async function uploadGambar(file) {
   // Tidak ada file baru
   if (!file || file.size === 0) {
     return null;
   }
 
-  // Validasi tipe file
-  const tipeDiizinkan = ["image/jpeg", "image/png", "image/webp"];
-
-  if (!tipeDiizinkan.includes(file.type)) {
-    throw new Error("Format gambar harus JPG, PNG, atau WebP.");
-  }
-
   // Validasi ukuran maksimal 2 MB
   if (file.size > 2 * 1024 * 1024) {
     throw new Error("Ukuran gambar maksimal 2 MB.");
+  }
+
+  // Validasi tipe file
+  const tipeDiizinkan = [
+    "image/jpeg",
+    "image/png",
+    "image/webp",
+  ];
+
+  if (!tipeDiizinkan.includes(file.type)) {
+    throw new Error(
+      "Format gambar harus JPG, PNG, atau WebP."
+    );
   }
 
   // Nama file dibuat acak agar tidak bertabrakan
@@ -57,6 +64,7 @@ async function uploadGambar(file) {
 
   return data.publicUrl;
 }
+
 
 // [BAGIAN 1: RAPIKAN TEKS] Buang spasi di ujung & ubah spasi ganda jadi 1 spasi
 const rapikan = (nilai) =>
@@ -102,19 +110,29 @@ function periksa(formData) {
   if (harga > 10000000) return gagal("Harga maksimal Rp 10.000.000.");
 
   // Validasi Durasi (angka bulat 5 – 43.200 menit / 30 hari)
-  if (!nilai.durasi) return gagal("Durasi wajib diisi.");
-  if (!/^\d+$/.test(nilai.durasi))
-    return gagal("Durasi harus berupa angka bulat (menit).");
-  const durasi = Number(nilai.durasi);
-  if (durasi < 5) return gagal("Durasi minimal 5 menit.");
-  if (durasi > 43200) return gagal("Durasi maksimal 43.200 menit (30 hari).");
-
-  return {
-    nilai,
-    data: { nama: nilai.nama, deskripsi: nilai.deskripsi, harga, durasi },
-  };
+if (!nilai.durasi) {
+  return gagal("Durasi wajib diisi.");
 }
 
+const hasilDurasi = bacaDurasi(nilai.durasi);
+
+if (hasilDurasi === null) {
+  return gagal(
+    "Durasi tidak valid. Contoh: 20 menit, 2 jam, 7 hari, atau 2 jam 30 menit. Minimal 1 menit dan maksimal 365 hari."
+  );
+}
+
+return {
+  nilai,
+  data: {
+    nama: nilai.nama,
+    deskripsi: nilai.deskripsi,
+    harga,
+    durasi: hasilDurasi.durasi,
+    durasiTeks: hasilDurasi.durasiTeks,
+  },
+};
+}
 // [BAGIAN 3: CEK KATEGORI KE DATABASE]
 // Pastikan minimal 1 dipilih & semua ID benar-benar ada (anti manipulasi value lewat F12)
 async function kategoriTidakValid(ids) {

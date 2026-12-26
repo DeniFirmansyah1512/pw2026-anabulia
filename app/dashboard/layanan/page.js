@@ -5,6 +5,7 @@ import { formatDurasi, formatRupiah } from "@/lib/format";
 import { bacaHalaman } from "@/lib/paginasi";
 import { prisma } from "@/lib/prisma";
 import { requireAdmin } from "@/lib/session";
+import { tampilkanDurasi } from "@/lib/durasi";
 
 export const metadata = {
   title: "Layanan | Dashboard Anabulia",
@@ -141,7 +142,7 @@ export default async function DashboardLayananPage({ searchParams }) {
                       {l.kategori.map((k) => k.nama).join(", ")}
                     </td>
                     <td className="py-3 pr-4">{formatRupiah(l.harga)}</td>
-                    <td className="py-3 pr-4">{formatDurasi(l.durasi)}</td>
+                    <td className="py-3 pr-4">{tampilkanDurasi(l.durasi, l.durasiTeks)}</td>
                     <td className="py-3">
                       <div className="flex items-center gap-3">
                         <Link

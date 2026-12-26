@@ -2,7 +2,8 @@ import { notFound } from "next/navigation";
 import LayananForm from "@/components/LayananForm";
 import { prisma } from "@/lib/prisma";
 import { requireAdmin } from "@/lib/session";
-import { ubahLayanan } from "../../actions"; // "../.." artinya naik 2 folder ke app/dashboard/layanan/actions.js
+import { ubahLayanan } from "../../actions";
+import { tampilkanDurasi } from "@/lib/durasi"; // "../.." artinya naik 2 folder ke app/dashboard/layanan/actions.js
 
 // [BAGIAN 1: METADATA]
 export const metadata = {
@@ -63,7 +64,7 @@ export default async function UbahLayananPage({ params }) {
           nama: layanan.nama,
           deskripsi: layanan.deskripsi,
           harga: String(layanan.harga),
-          durasi: String(layanan.durasi),
+          durasi: tampilkanDurasi(layanan.durasi, layanan.durasiTeks),
           kategoriIds: layanan.kategori.map((k) => k.id),
         }}
         tombol="Simpan perubahan"
