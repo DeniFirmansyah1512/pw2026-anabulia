@@ -65,6 +65,14 @@ export default async function DashboardBookingPage({ searchParams }) {
     <div className="flex flex-col gap-6">
       <h1 className="text-4xl font-extrabold">Booking</h1>
 
+      <a
+  href="/api/laporan/booking"
+  download
+  className="inline-flex w-fit items-center justify-center gap-2 rounded-full bg-biru px-6 py-3 font-semibold text-white"
+>
+  Unduh Laporan PDF
+</a>
+
       <div className="flex flex-wrap gap-2" role="group" aria-label="Filter status">
         {pilihan.map((p) => (
           <Link
