@@ -17,7 +17,7 @@ dalam format PDF.
 - Tema: PetCare
 - Kelompok: 2
 - Nama Aplikasi: Anabulia
-- Mentor: [Isi nama mentor]
+- Mentor: Muhammad Aidil Fikri
 - Live Website: https://pw2026-anabulia.vercel.app
 - Repository: https://github.com/DeniFirmansyah1512/pw2026-anabulia
 
