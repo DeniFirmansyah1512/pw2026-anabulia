@@ -25,10 +25,10 @@ dalam format PDF.
 
 | No | Nama | NPM | Peran |
 | --- | --- | --- | --- |
-| 1 | Deni [Nama lengkap] | [NPM] | Ketua dan Developer |
-| 2 | Rifki [Nama lengkap] | [NPM] | Developer |
-| 3 | Halim [Nama lengkap] | [NPM] | Developer |
-| 4 | Fadli [Nama lengkap] | [NPM] | Developer |
+| 1 | Deni Firmansyah| 243040064 | Ketua dan Developer |
+| 2 | Rifki Nurohmat | 243040054| Developer |
+| 3 | Halim Suryana | 243040051 | Developer |
+| 4 | Fadli Muhammad Rahmatinata | 243040042| Developer |
 
 ## Fitur Utama
 
